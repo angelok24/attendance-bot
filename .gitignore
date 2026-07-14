@@ -1,0 +1,38 @@
+# === Секреты — НИКОГДА не коммитить! ===
+.env
+config.py
+*.key
+secrets.py
+
+# === База данных (Excel) ===
+*.xlsx
+*.xlsm
+*.xls
+data/
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# === Виртуальное окружение ===
+venv/
+env/
+.venv/
+ENV/
+
+# === PyCharm / IDE ===
+.idea/
+.vscode/
+*.iml
+
+# === Docker ===
+*.log
+
+# === ОС ===
+.DS_Store
+Thumbs.db
