@@ -129,26 +129,43 @@ else:
 
 **Успешная отметка.** Студент проходит диалог (направление → группа → ФИО), отправляет геолокацию, и если он в нужной аудитории — бот отмечает его.
 
-| Диалог и ввод данных | Отправка геолокации → отметка |
-|:---:|:---:|
-| ![Диалог с ботом](screenshots/01_dialog.png) | ![Успешная отметка](screenshots/02_success.png) |
+<p align="center">
+  <img src="screenshots/01_dialog.png" width="220" alt="Диалог с ботом">
+  <img src="screenshots/02_success.png" width="290" alt="Успешная отметка">
+</p>
 
 **Студент не на месте.** Если геолокация не совпадает с адресом пары, бот не отмечает студента.
 
-![Не на месте](screenshots/03_not_in_place.png)
+<p align="center">
+  <img src="screenshots/03_not_in_place.png" width="300" alt="Не на месте">
+</p>
 
 **Проверка ввода.** Бот не пропускает некорректные данные и просит ввести их заново.
 
-![Неверный ввод](screenshots/04_wrong_input.png)
+<p align="center">
+  <img src="screenshots/04_wrong_input.png" width="260" alt="Неверный ввод">
+</p>
 
 **Защита от повторной отметки.** Если студент уже отмечен, повторно отметиться в течение пары не получится.
 
-![Уже отмечен](screenshots/05_already_marked.png)
+<p align="center">
+  <img src="screenshots/05_already_marked.png" width="260" alt="Уже отмечен">
+</p>
 
-<!-- Положите 5 файлов в папку screenshots с именами:
-     01_dialog.png, 02_success.png, 03_not_in_place.png,
-     04_wrong_input.png, 05_already_marked.png
-     На github.com картинку можно просто перетащить в текст при редактировании. -->
+---
+
+## 🤖 Как создать бота и получить токен
+
+Токен — это ключ, по которому код управляет ботом. Получить его можно у официального бота **@BotFather**:
+
+1. Открой в Telegram [@BotFather](https://t.me/BotFather) и нажми **Start**.
+2. Отправь команду `/newbot`.
+3. Введи **имя** бота (любое, например `Кот Бот`).
+4. Введи **username** бота — он должен быть уникальным и заканчиваться на `bot` (например `student_attendance_bot`).
+5. BotFather пришлёт **токен** вида `123456789:AAG...` — это и есть `BOT_TOKEN`.
+6. Скопируй его в файл `.env` (см. ниже).
+
+> 🔑 API-ключ геокодера получается отдельно — в [Кабинете разработчика Яндекса](https://developer.tech.yandex.ru/), сервис «JavaScript API и HTTP Геокодер».
 
 ---
 
@@ -178,11 +195,35 @@ YANDEX_API_KEY=ключ_геокодера
 python bot.py
 ```
 
-### 🐳 Или через Docker
+---
+
+## 🐳 Запуск и управление в Docker
+
+Docker позволяет упаковать бота вместе со всеми зависимостями в контейнер и запускать одной командой на любом компьютере или сервере.
+
+**1. Собрать образ** (один раз, а также после изменений в коде):
 ```bash
 docker build -t attendance-bot .
-docker run --env-file .env attendance-bot
 ```
+
+**2. Запустить (развернуть) контейнер:**
+```bash
+docker run -d --name attendance-bot --env-file .env attendance-bot
+```
+`-d` — запуск в фоне, `--name` — имя контейнера, `--env-file .env` — передача токена и ключа.
+
+**3. Полезные команды управления:**
+
+| Команда | Что делает |
+|---------|------------|
+| `docker ps` | Показать запущенные контейнеры |
+| `docker logs attendance-bot` | Посмотреть логи (вывод бота) |
+| `docker stop attendance-bot` | Остановить (свернуть) контейнер |
+| `docker start attendance-bot` | Снова запустить (развернуть) остановленный контейнер |
+| `docker restart attendance-bot` | Перезапустить |
+| `docker rm attendance-bot` | Удалить контейнер (сначала остановить) |
+
+> 💡 «Развернуть» = запустить контейнер (`run` / `start`), «свернуть» = остановить его (`stop`). После `stop` бот не работает, но контейнер сохраняется — его можно поднять обратно командой `start`.
 
 ---
 
@@ -211,7 +252,7 @@ docker run --env-file .env attendance-bot
 ## 👩‍💻 Автор
 
 **Ангелина** · Уфа, 2024
-Telegram: [@IvankaEn](https://t.me/) · Email: mihajlovaangelina04@gmail.com
+Telegram: [@ваш_ник](https://t.me/) · Email: mihajlovaangelina04@gmail.com
 
 ---
 
