@@ -211,7 +211,7 @@ docker run --env-file .env attendance-bot
 ## 👩‍💻 Автор
 
 **Ангелина** · Уфа, 2024
-Telegram: [@ваш_ник](https://t.me/) · Email: mihajlovaangelina04@gmail.com
+Telegram: [@IvankaEn](https://t.me/) · Email: mihajlovaangelina04@gmail.com
 
 ---
 
